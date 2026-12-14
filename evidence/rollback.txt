@@ -1,0 +1,7 @@
+$ kubectl -n homework-34 rollout undo deployment/web --to-revision=2
+deployment.apps/web rolled back
+
+$ kubectl -n homework-34 rollout status deployment/web --timeout=45s
+deployment "web" successfully rolled out
+
+Elapsed: 15.608 s

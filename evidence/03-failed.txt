@@ -1,0 +1,41 @@
+$ cat evidence/update-1.50.txt
+$ kubectl -n homework-34 apply -f manifests/deployment-1.50.yaml
+deployment.apps/web configured
+
+$ kubectl -n homework-34 rollout status deployment/web --timeout=45s
+Waiting for deployment "web" rollout to finish: 5 old replicas are pending termination...
+error: deployment "web" exceeded its progress deadline
+
+[exit=1, expected=1: ProgressDeadlineExceeded]
+
+Elapsed: 30.822 s
+
+$ kubectl -n homework-34 get deployment,pods -o wide
+NAME                  READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS        IMAGES                                              SELECTOR
+deployment.apps/web   5/5     5            5           8m8s   nginx,multitool   nginx:1.50,wbitt/network-multitool:alpine-minimal   app=web
+
+NAME                       READY   STATUS             RESTARTS   AGE   IP               NODE                  NOMINATED NODE   READINESS GATES
+pod/web-7c765798db-fcccl   1/2     ImagePullBackOff   0          31s   10.233.57.205    netology-33-worker2   <none>           <none>
+pod/web-7c765798db-lzrg7   1/2     ImagePullBackOff   0          31s   10.233.57.203    netology-33-worker2   <none>           <none>
+pod/web-7c765798db-n7xxc   1/2     ImagePullBackOff   0          31s   10.233.117.146   netology-33-worker    <none>           <none>
+pod/web-7c765798db-rv2bj   1/2     ImagePullBackOff   0          31s   10.233.117.145   netology-33-worker    <none>           <none>
+pod/web-7c765798db-tqt6j   1/2     ImagePullBackOff   0          31s   10.233.57.204    netology-33-worker2   <none>           <none>
+pod/web-c98685597-2d4m4    2/2     Running            0          71s   10.233.57.200    netology-33-worker2   <none>           <none>
+pod/web-c98685597-dk9dn    2/2     Running            0          71s   10.233.57.202    netology-33-worker2   <none>           <none>
+pod/web-c98685597-k8dwn    2/2     Running            0          71s   10.233.117.144   netology-33-worker    <none>           <none>
+pod/web-c98685597-qm6hr    2/2     Running            0          71s   10.233.57.201    netology-33-worker2   <none>           <none>
+pod/web-c98685597-qt6fg    2/2     Running            0          71s   10.233.117.143   netology-33-worker    <none>           <none>
+
+$ kubectl -n homework-34 get deployment web -o 'jsonpath={.status.conditions}'
+[{"lastTransitionTime":"2026-12-14T12:38:22Z","lastUpdateTime":"2026-12-14T12:38:22Z","message":"Deployment has minimum availability.","reason":"MinimumReplicasAvailable","status":"True","type":"Available"},{"lastTransitionTime":"2026-12-14T12:40:05Z","lastUpdateTime":"2026-12-14T12:40:05Z","message":"ReplicaSet \"web-7c765798db\" has timed out progressing.","reason":"ProgressDeadlineExceeded","status":"False","type":"Progressing"}]
+$ curl --noproxy '*' -fsSI http://172.22.0.5:30084/
+HTTP/1.1 200 OK
+Server: nginx/1.20.2
+Date: Mon, 14 Dec 2026 12:40:05 GMT
+Content-Type: text/html
+Content-Length: 612
+Last-Modified: Tue, 16 Nov 2021 14:44:02 GMT
+Connection: keep-alive
+ETag: "6193c3b2-264"
+Accept-Ranges: bytes
+

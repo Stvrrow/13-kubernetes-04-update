@@ -1,0 +1,35 @@
+$ kubectl -n homework-34 describe pod web-7c765798db-fcccl | tail -18
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                From               Message
+  ----     ------     ----               ----               -------
+  Normal   Scheduled  32s                default-scheduler  Successfully assigned homework-34/web-7c765798db-fcccl to netology-33-worker2
+  Normal   Pulled     28s                kubelet            spec.containers{multitool}: Container image "wbitt/network-multitool:alpine-minimal" already present on machine and can be accessed by the pod
+  Normal   Created    28s                kubelet            spec.containers{multitool}: Container created
+  Normal   Started    28s                kubelet            spec.containers{multitool}: Container started
+  Normal   Pulling    14s (x2 over 31s)  kubelet            spec.containers{nginx}: Pulling image "nginx:1.50"
+  Warning  Failed     13s (x2 over 28s)  kubelet            spec.containers{nginx}: Failed to pull image "nginx:1.50": rpc error: code = NotFound desc = failed to pull and unpack image "docker.io/library/nginx:1.50": failed to resolve reference "docker.io/library/nginx:1.50": docker.io/library/nginx:1.50: not found
+  Warning  Failed     13s (x2 over 28s)  kubelet            spec.containers{nginx}: Error: ErrImagePull
+  Normal   BackOff    1s (x3 over 27s)   kubelet            spec.containers{nginx}: Back-off pulling image "nginx:1.50"
+  Warning  Failed     1s (x3 over 27s)   kubelet            spec.containers{nginx}: Error: ImagePullBackOff
+
+$ kubectl -n homework-34 get endpointslices -l kubernetes.io/service-name=web
+NAME        ADDRESSTYPE   PORTS   ENDPOINTS                                                 AGE
+web-wtk9p   IPv4          80      10.233.117.144,10.233.117.143,10.233.57.202 + 7 more...   8m9s
+
+$ curl --noproxy '*' -fsSI http://172.22.0.5:30084/
+HTTP/1.1 200 OK
+Server: nginx/1.20.2
+Date: Mon, 14 Dec 2026 12:40:06 GMT
+Content-Type: text/html
+Content-Length: 612
+Last-Modified: Tue, 16 Nov 2021 14:44:02 GMT
+Connection: keep-alive
+ETag: "6193c3b2-264"
+Accept-Ranges: bytes
+

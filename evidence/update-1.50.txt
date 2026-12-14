@@ -1,0 +1,10 @@
+$ kubectl -n homework-34 apply -f manifests/deployment-1.50.yaml
+deployment.apps/web configured
+
+$ kubectl -n homework-34 rollout status deployment/web --timeout=45s
+Waiting for deployment "web" rollout to finish: 5 old replicas are pending termination...
+error: deployment "web" exceeded its progress deadline
+
+[exit=1, expected=1: ProgressDeadlineExceeded]
+
+Elapsed: 30.822 s

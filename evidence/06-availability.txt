@@ -1,0 +1,10 @@
+HTTP probe interval: 0.2 s, timeout: 1 s; NodePort Service
+Phase                 Requests   HTTP/body errors   nginx responses
+initial-1.19               102                  0   {'nginx/1.19.10': 102}
+upgrade-1.20               200                  0   {'nginx/1.19.10': 16, 'nginx/1.20.2': 184}
+failed-1.50                310                  0   {'nginx/1.20.2': 310}
+rollback-1.20               87                  0   {'nginx/1.20.2': 87}
+TOTAL: 699 requests; errors: 0
+Started: 2026-12-14T12:38:33.919361+00:00
+Finished: 2026-12-14T12:40:53.664260+00:00
+Rollout timing, seconds: {'update': 7.439, 'bad': 30.822, 'rollback': 15.608}

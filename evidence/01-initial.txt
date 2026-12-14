@@ -1,0 +1,32 @@
+$ kubectl -n homework-34 get deployment,pods,service -o wide
+NAME                  READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS        IMAGES                                              SELECTOR
+deployment.apps/web   5/5     5            5           6m55s   nginx,multitool   nginx:1.19,wbitt/network-multitool:alpine-minimal   app=web
+
+NAME                       READY   STATUS    RESTARTS   AGE     IP               NODE                  NOMINATED NODE   READINESS GATES
+pod/web-6bc69b7865-7k5hj   2/2     Running   0          6m55s   10.233.117.142   netology-33-worker    <none>           <none>
+pod/web-6bc69b7865-gf9kw   2/2     Running   0          6m55s   10.233.57.198    netology-33-worker2   <none>           <none>
+pod/web-6bc69b7865-hl757   2/2     Running   0          6m55s   10.233.57.197    netology-33-worker2   <none>           <none>
+pod/web-6bc69b7865-s5w77   2/2     Running   0          6m55s   10.233.117.141   netology-33-worker    <none>           <none>
+pod/web-6bc69b7865-zt6wh   2/2     Running   0          6m55s   10.233.57.199    netology-33-worker2   <none>           <none>
+
+NAME          TYPE       CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE     SELECTOR
+service/web   NodePort   10.96.61.248   <none>        80:30084/TCP   6m55s   app=web
+
+$ kubectl -n homework-34 exec deployment/web -c nginx -- nginx -v
+nginx version: nginx/1.19.10
+
+$ kubectl -n homework-34 exec deployment/web -c multitool -- printenv HTTP_PORT HTTPS_PORT
+8080
+8443
+
+$ curl --noproxy '*' -fsSI http://172.22.0.5:30084/
+HTTP/1.1 200 OK
+Server: nginx/1.19.10
+Date: Mon, 14 Dec 2026 12:38:53 GMT
+Content-Type: text/html
+Content-Length: 612
+Last-Modified: Tue, 13 Apr 2021 15:13:59 GMT
+Connection: keep-alive
+ETag: "6075b537-264"
+Accept-Ranges: bytes
+
